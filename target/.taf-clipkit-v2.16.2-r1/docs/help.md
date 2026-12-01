@@ -1,4 +1,4 @@
-taf-clipkit 2.16.1-r1
+taf-clipkit 2.16.2-r1
 
 Purpose:
   Trim an existing multiple sequence alignment with ClipKIT.
@@ -29,6 +29,7 @@ Common options:
   -g FLOAT                Gap threshold for applicable modes.
   -s nt|aa                Sequence type.
   -if FORMAT / -of FORMAT Input/output format override.
+                          PHYLIP variants: phylip_relaxed, phylip_sequential.
   --ambiguity_handling missing|fractional|literal
                           IUPAC handling; default: missing.
   -a FILE                 Auxiliary input, such as custom-site instructions.

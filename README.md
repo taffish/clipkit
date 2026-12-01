@@ -4,16 +4,16 @@
 alignments for phylogenetic and phylogenomic analysis.
 
 - Command: `taf-clipkit`; kind: `tool`
-- Candidate: `2.16.1-r1`
-- Image: `ghcr.io/taffish/clipkit:2.16.1-r1`
-- Upstream: [ClipKIT v2.16.1](https://github.com/JLSteenwyk/ClipKIT/releases/tag/v2.16.1)
-- Commit: `4e2834c001fa2c82c5921ee7e52b4a58b59e3508`
+- Candidate: `2.16.2-r1`
+- Image: `ghcr.io/taffish/clipkit:2.16.2-r1`
+- Upstream: [ClipKIT v2.16.2](https://github.com/JLSteenwyk/ClipKIT/releases/tag/v2.16.2)
+- Commit: `b04552c57cf6c813b40e177e2f4b520ac29b485e`
 - Packaging license: Apache-2.0; ClipKIT license: MIT
 
 ## Installation
 
 After this exact version is published to the Hub, install it with
-`taf install clipkit 2.16.1-r1`. For an unpublished local checkout,
+`taf install clipkit 2.16.2-r1`. For an unpublished local checkout,
 maintainers can use `taf install --from .` from the app root instead.
 TAFFISH and a working Docker, Podman or Apptainer backend are prerequisites;
 the image supplies Python and the ClipKIT dependencies.
@@ -73,7 +73,15 @@ trimming algorithms, modes and defaults.
 | Legacy `.ecomp` sidecar | Required for that legacy encoding | Keep matching metadata beside the archive |
 
 Output normally keeps the input format; use `-of fasta` or another supported
-format to override it. `-l` writes `OUTPUT.log`; `-c` writes
+format to override it. For PHYLIP variants, use the CLI names
+`phylip_relaxed` and `phylip_sequential` (underscores), for example:
+
+```sh
+taf-clipkit clipkit relaxed.phy -if phylip_relaxed -of fasta -o trimmed.fa
+taf-clipkit clipkit sequential.phy -if phylip_sequential -of fasta -o trimmed.fa
+```
+
+Automatic detection also supports these variants. `-l` writes `OUTPUT.log`; `-c` writes
 `OUTPUT.complement`. JSON records settings, counts and status.
 `--validate_only` does not produce a trimmed alignment. Stop-codon masking
 counts appear in runtime/log/JSON output.
@@ -159,7 +167,8 @@ tree merely to make a container test pass.
 
 2.16.0 optimizes residue counting, alignment copies and FASTA/ECOMP I/O.
 2.16.1 consolidates CLI/API defaults, ECOMP validation/decoding and ends-only
-trimming. These are upstream implementation changes, not local algorithm
+trimming. 2.16.2 fixes relaxed and sequential PHYLIP input, including automatic
+format detection. These are upstream implementation changes, not local algorithm
 patches. This app retains Python 3.12, Biopython 1.87, NumPy 1.26.4 and
 zstandard 0.25.0. Record mode and options when comparing older results;
 upstream benchmark claims do not replace validation on your own data.
@@ -189,7 +198,7 @@ JSON serialization, `<`, `>` and `&` are encoded as JSON Unicode escapes before
 embedding the payload in HTML. This prevents sequence names such as `</script>`
 from ending the data element. Parsing the JSON restores the original names;
 the trimming algorithms, report data, statistics and output alignments are
-unchanged relative to the unpatched 2.16.1 reporter. Official 2.16.1 still
+unchanged relative to the unpatched 2.16.2 reporter. Official 2.16.2 still
 needs this correction; it is not an upstream release fix.
 
 The hash-guarded patch generator is `docker/apply-report-patch.py`. The image
@@ -210,13 +219,13 @@ No compiler is needed in the final image. Upstream README/metadata are under
 | Input | Fixed identity |
 | --- | --- |
 | Python 3.12.16 slim Bookworm multi-platform base | `sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64` |
-| `clipkit-2.16.1-py3-none-any.whl` | `08c27dd017852dded330a04946ec09f323c05215ef7aa8bfb1cfc59e946e6e85` |
-| `clipkit-2.16.1.tar.gz` | `9de2b3273560618fa8624733ef2aaecc604deedeb5105c74af9ec12b5f4969a0` |
+| `clipkit-2.16.2-py3-none-any.whl` | `20a4e8c41e3ca68fa670a80bf274c84f011e41d70c1f429faea6bfe0f72d826e` |
+| `clipkit-2.16.2.tar.gz` | `f66df0b42375f700b929766c4074579115b6220e10cda79fb04376be1e174009` |
 | `test.ecomp`, fixed commit | `f9f9b2a1084757586a797708a5198156347164516393462a04a5cd624d568065` |
 
 Native dependency wheels are version/hash-locked in `docker/requirements.lock`.
-PyPI artifacts and GitHub release files are separate builds; do not exchange
-their checksums. Fixed hashes detect drift but cannot ensure upstream files
+This release's PyPI wheel and source archive match their corresponding GitHub
+Release asset hashes; future releases must be checked independently. Fixed hashes detect drift but cannot ensure upstream files
 remain available. Missing artifacts require a reviewed successor candidate,
 not silently dropping verification. The Dockerfile records this boundary.
 
@@ -238,30 +247,19 @@ HTML rendering and larger regression matrices run after building.
 
 ## Validation Status
 
-The 2.16.1-r1 candidate passed fresh native builds and actual generated-wrapper
-tests on ARM64 Docker/Podman and xjp native amd64 Docker/Podman/Apptainer.
-The current image identities passed 198 exact manifest checks and 140 wrapper
-checks, including ordinary-user/read-only execution, paths with spaces,
-invalid-input recovery, repeated runs and shared read-only inputs. New-version
-regressions cover CLI/API defaults, ends-only trimming and ECOMP integrity
-boundaries. These results do not reuse the previous candidate's acceptance.
+The 2.16.2-r1 candidate passed native amd64/arm64 builds, ARM64 Docker/Podman
+and native xjp amd64 Docker/Podman/Apptainer validation: 207 exact smoke checks
+and 145 real-wrapper command/content assertions. Coverage includes PHYLIP
+file/stream roundtrips, ECOMP, ordinary-user/read-only execution, shared inputs,
+failure recovery, repeat runs and literal report labels. Both final HTML
+reports were also opened directly offline, with hover and both PNG exports
+confirmed. These results are bound to this candidate, not an earlier image.
 
-The final standalone reports passed browser rendering, literal-name and narrow
-layout checks; direct offline opening, hover and both PNG exports were also
-confirmed by the maintainer. Publication remains manual and has not occurred.
-Rendering and larger regressions are post-build checks, not fragile ARM64
-Dockerfile build gates.
+Uncompressed image sizes are 224,713,104 bytes (amd64) and 234,605,277 bytes
+(arm64); the amd64 SIF is 70,909,952 bytes. Build tools and installation caches
+are excluded; runtime dependencies, licenses and patch provenance are retained.
+This is a local manual-publish candidate, not a publication or CI receipt.
 
-Final Docker image sizes are 234602188 bytes (ARM64) and 224710015 bytes
-(amd64); the amd64 SIF is 70905856 bytes. Python and native Python dependencies
-account for most of the image. Build tools, downloaded wheel/source staging
-and the application venv's pip are not retained. Base-image notices and
-standard-library files remain intact.
-
-The retained smoke suite covers exact identity/imports/libraries, CLI and
-Python ambiguity handling, stop-codon masking, FASTA/log/complement/JSON/HTML
-outputs, validation, `.ecomp`, mixed-case equivalence, a deterministic
-matrix above one million cells, and the report-only escaping regression.
 These are packaging tests, not scientific validation on production data.
 
 ## License and Citation

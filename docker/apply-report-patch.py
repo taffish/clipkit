@@ -27,7 +27,7 @@ diff = ''.join(difflib.unified_diff(text.splitlines(True), patched.decode().spli
                                   fromfile='a/clipkit/plot_report.py', tofile='b/clipkit/plot_report.py'))
 (docs/'report-json-escape.patch').write_text(diff, encoding='utf-8')
 (docs/'report-patch.json').write_text(json.dumps({
-    'name': 'TAFFISH HTML JSON escaping', 'upstream_version': '2.16.1',
+    'name': 'TAFFISH HTML JSON escaping', 'upstream_version': '2.16.2',
     'module': 'clipkit/plot_report.py', 'original_sha256': before_sha,
     'patched_sha256': after_sha, 'scope': 'JSON embedding only; no algorithm or report data changes',
 }, indent=2) + '\n', encoding='utf-8')

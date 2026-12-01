@@ -3,14 +3,14 @@
 # If an input disappears or fails verification, review the official replacement and
 # rebuild a new candidate; do not silently discard hashes or rewrite old releases.
 ARG PYTHON_BASE=python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
-ARG CLIPKIT_VERSION=2.16.1
-ARG CLIPKIT_TAG=v2.16.1
-ARG CLIPKIT_COMMIT=4e2834c001fa2c82c5921ee7e52b4a58b59e3508
-ARG CLIPKIT_WHEEL_URL=https://files.pythonhosted.org/packages/d2/79/ba7bd0ee4481a9ee6aa4a97558b95a9995f06db64cbc0516680fd8dca297/clipkit-2.16.1-py3-none-any.whl
-ARG CLIPKIT_WHEEL_SHA256=08c27dd017852dded330a04946ec09f323c05215ef7aa8bfb1cfc59e946e6e85
-ARG CLIPKIT_SDIST_URL=https://files.pythonhosted.org/packages/f3/25/54be4d568c05c48053b3f97529ad00c077be56da2415d84b5cbab3f28984/clipkit-2.16.1.tar.gz
-ARG CLIPKIT_SDIST_SHA256=9de2b3273560618fa8624733ef2aaecc604deedeb5105c74af9ec12b5f4969a0
-ARG CLIPKIT_ECOMP_URL=https://raw.githubusercontent.com/JLSteenwyk/ClipKIT/4e2834c001fa2c82c5921ee7e52b4a58b59e3508/test.ecomp
+ARG CLIPKIT_VERSION=2.16.2
+ARG CLIPKIT_TAG=v2.16.2
+ARG CLIPKIT_COMMIT=b04552c57cf6c813b40e177e2f4b520ac29b485e
+ARG CLIPKIT_WHEEL_URL=https://files.pythonhosted.org/packages/44/91/44655a2411e1867a67501f185091336b0641248e58264351527b3313cd00/clipkit-2.16.2-py3-none-any.whl
+ARG CLIPKIT_WHEEL_SHA256=20a4e8c41e3ca68fa670a80bf274c84f011e41d70c1f429faea6bfe0f72d826e
+ARG CLIPKIT_SDIST_URL=https://files.pythonhosted.org/packages/f3/0f/fca1f6bc187030a8bef6676002ce5825bb63f28bb67daf919c80536da2fd/clipkit-2.16.2.tar.gz
+ARG CLIPKIT_SDIST_SHA256=f66df0b42375f700b929766c4074579115b6220e10cda79fb04376be1e174009
+ARG CLIPKIT_ECOMP_URL=https://raw.githubusercontent.com/JLSteenwyk/ClipKIT/b04552c57cf6c813b40e177e2f4b520ac29b485e/test.ecomp
 ARG CLIPKIT_ECOMP_SHA256=f9f9b2a1084757586a797708a5198156347164516393462a04a5cd624d568065
 
 FROM ${PYTHON_BASE} AS builder
@@ -36,7 +36,7 @@ ENV PATH=/opt/clipkit/venv/bin:${PATH}
 
 WORKDIR /tmp/build
 COPY docker/requirements.lock /tmp/build/requirements.lock
-COPY docker/apply-report-patch.py docker/report-regression.py /tmp/build/
+COPY docker/apply-report-patch.py docker/report-regression.py docker/phylip-regression.py /tmp/build/
 
 RUN set -eux; \
     mkdir -p /tmp/wheels /opt/clipkit/share/doc/clipkit /opt/clipkit/share/licenses/clipkit; \
@@ -65,6 +65,7 @@ RUN set -eux; \
     python -m pip check; \
     python /tmp/build/apply-report-patch.py /opt/clipkit/venv/lib/python3.12/site-packages/clipkit/plot_report.py /opt/clipkit/share/doc/clipkit; \
     install -m 0644 /tmp/build/report-regression.py /opt/clipkit/share/doc/clipkit/report-regression.py; \
+    install -m 0644 /tmp/build/phylip-regression.py /opt/clipkit/share/doc/clipkit/phylip-regression.py; \
     install -m 0644 requirements.lock /opt/clipkit/share/doc/clipkit/requirements.lock; \
     install -m 0644 clipkit-src/README.md /opt/clipkit/share/doc/clipkit/README.md; \
     install -m 0644 clipkit-src/PKG-INFO /opt/clipkit/share/doc/clipkit/PKG-INFO; \
@@ -86,7 +87,7 @@ RUN set -eux; \
       echo "local_patch=report-json-escape.patch (JSON embedding only)"; \
     } > /opt/clipkit/share/doc/clipkit/source.txt; \
     clipkit --version > /tmp/clipkit-version.txt; \
-    grep -Fx "clipkit ${CLIPKIT_VERSION}" /tmp/clipkit-version.txt; \
+    test "$(cat /tmp/clipkit-version.txt)" = "clipkit ${CLIPKIT_VERSION}"; \
     clipkit --help > /tmp/clipkit-help.txt 2>&1; \
     grep -F "Usage: clipkit <input>" /tmp/clipkit-help.txt; \
     grep -F "remove_stop_codons" /tmp/clipkit-help.txt; \
@@ -122,7 +123,7 @@ RUN set -eux; \
     command -v gzip >/dev/null; \
     command -v ldd >/dev/null; \
     clipkit --version > /tmp/clipkit-version.txt; \
-    grep -Fx "clipkit ${CLIPKIT_VERSION}" /tmp/clipkit-version.txt; \
+    test "$(cat /tmp/clipkit-version.txt)" = "clipkit ${CLIPKIT_VERSION}"; \
     clipkit --help > /tmp/clipkit-help.txt 2>&1; \
     grep -F "Usage: clipkit <input>" /tmp/clipkit-help.txt; \
     grep -F "remove_stop_codons" /tmp/clipkit-help.txt; \

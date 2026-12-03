@@ -4,16 +4,16 @@
 alignments for phylogenetic and phylogenomic analysis.
 
 - Command: `taf-clipkit`; kind: `tool`
-- Candidate: `2.16.2-r1`
-- Image: `ghcr.io/taffish/clipkit:2.16.2-r1`
-- Upstream: [ClipKIT v2.16.2](https://github.com/JLSteenwyk/ClipKIT/releases/tag/v2.16.2)
-- Commit: `b04552c57cf6c813b40e177e2f4b520ac29b485e`
+- Candidate: `2.16.3-r1`
+- Image: `ghcr.io/taffish/clipkit:2.16.3-r1`
+- Upstream: [ClipKIT v2.16.3](https://github.com/JLSteenwyk/ClipKIT/releases/tag/v2.16.3)
+- Commit: `a668f50a937589f95700a8d72565c9e18eeaaa85`
 - Packaging license: Apache-2.0; ClipKIT license: MIT
 
 ## Installation
 
 After this exact version is published to the Hub, install it with
-`taf install clipkit 2.16.2-r1`. For an unpublished local checkout,
+`taf install clipkit 2.16.3-r1`. For an unpublished local checkout,
 maintainers can use `taf install --from .` from the app root instead.
 TAFFISH and a working Docker, Podman or Apptainer backend are prerequisites;
 the image supplies Python and the ClipKIT dependencies.
@@ -168,7 +168,8 @@ tree merely to make a container test pass.
 2.16.0 optimizes residue counting, alignment copies and FASTA/ECOMP I/O.
 2.16.1 consolidates CLI/API defaults, ECOMP validation/decoding and ends-only
 trimming. 2.16.2 fixes relaxed and sequential PHYLIP input, including automatic
-format detection. These are upstream implementation changes, not local algorithm
+format detection. 2.16.3 accepts semicolon comment lines and blank lines before
+the first FASTA record; comments within alignment records are not supported. These are upstream implementation changes, not local algorithm
 patches. This app retains Python 3.12, Biopython 1.87, NumPy 1.26.4 and
 zstandard 0.25.0. Record mode and options when comparing older results;
 upstream benchmark claims do not replace validation on your own data.
@@ -198,7 +199,7 @@ JSON serialization, `<`, `>` and `&` are encoded as JSON Unicode escapes before
 embedding the payload in HTML. This prevents sequence names such as `</script>`
 from ending the data element. Parsing the JSON restores the original names;
 the trimming algorithms, report data, statistics and output alignments are
-unchanged relative to the unpatched 2.16.2 reporter. Official 2.16.2 still
+unchanged relative to the unpatched 2.16.3 reporter. Official 2.16.3 still
 needs this correction; it is not an upstream release fix.
 
 The hash-guarded patch generator is `docker/apply-report-patch.py`. The image
@@ -219,8 +220,8 @@ No compiler is needed in the final image. Upstream README/metadata are under
 | Input | Fixed identity |
 | --- | --- |
 | Python 3.12.16 slim Bookworm multi-platform base | `sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64` |
-| `clipkit-2.16.2-py3-none-any.whl` | `20a4e8c41e3ca68fa670a80bf274c84f011e41d70c1f429faea6bfe0f72d826e` |
-| `clipkit-2.16.2.tar.gz` | `f66df0b42375f700b929766c4074579115b6220e10cda79fb04376be1e174009` |
+| `clipkit-2.16.3-py3-none-any.whl` | `489e2b28135185c2fc862eb9d162c683d95fac2755620ce708619505f47f842b` |
+| `clipkit-2.16.3.tar.gz` | `0ebeda3139d3a1351baef0d842dfc4b39576811e4308237a0a76627329c33f89` |
 | `test.ecomp`, fixed commit | `f9f9b2a1084757586a797708a5198156347164516393462a04a5cd624d568065` |
 
 Native dependency wheels are version/hash-locked in `docker/requirements.lock`.
@@ -247,18 +248,19 @@ HTML rendering and larger regression matrices run after building.
 
 ## Validation Status
 
-The 2.16.2-r1 candidate passed native amd64/arm64 builds, ARM64 Docker/Podman
-and native xjp amd64 Docker/Podman/Apptainer validation: 207 exact smoke checks
-and 145 real-wrapper command/content assertions. Coverage includes PHYLIP
-file/stream roundtrips, ECOMP, ordinary-user/read-only execution, shared inputs,
-failure recovery, repeat runs and literal report labels. Both final HTML
-reports were also opened directly offline, with hover and both PNG exports
-confirmed. These results are bound to this candidate, not an earlier image.
+The 2.16.3-r1 candidate passed native amd64/arm64 builds, ARM64 Docker/Podman
+and native xjp amd64 Docker/Podman/Apptainer validation: 216 exact smoke checks
+and 150 real-wrapper command/content assertions. Coverage includes leading
+FASTA comments in files, streams and pipes, PHYLIP roundtrips, ECOMP,
+ordinary-user/read-only execution, shared inputs, failure recovery, repeat
+runs and literal report labels. Both final HTML reports were opened directly
+offline, with hover and both PNG exports confirmed. Results are bound to
+these final images, not an earlier candidate.
 
-Uncompressed image sizes are 224,713,104 bytes (amd64) and 234,605,277 bytes
-(arm64); the amd64 SIF is 70,909,952 bytes. Build tools and installation caches
-are excluded; runtime dependencies, licenses and patch provenance are retained.
-This is a local manual-publish candidate, not a publication or CI receipt.
+Uncompressed Docker image sizes are 224,718,712 bytes (amd64) and 234,610,885
+bytes (arm64); the amd64 SIF is 70,909,952 bytes. Build tools and installation
+caches are excluded; runtime dependencies, licenses and patch provenance are
+retained. These local results are not a publication or CI receipt.
 
 These are packaging tests, not scientific validation on production data.
 

@@ -1,4 +1,4 @@
-taf-clipkit 2.16.2-r1
+taf-clipkit 2.16.3-r1
 
 Purpose:
   Trim an existing multiple sequence alignment with ClipKIT.

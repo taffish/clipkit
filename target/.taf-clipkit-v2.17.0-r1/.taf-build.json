@@ -1,0 +1,6 @@
+{
+  "artifact": "taf-clipkit-v2.17.0-r1",
+  "schema": "taffish.build/v1",
+  "source_sha256": "95f34771c003ed3655997df3eb0ab95e3d2b2b4d66db0da2ef646ef84088f93c",
+  "wrapper_sha256": "cdf96091b65a84241072a5f43ae5e6ec70caa95d5f4998fc85ce0353d047db08"
+}

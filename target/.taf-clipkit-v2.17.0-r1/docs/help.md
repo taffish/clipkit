@@ -1,4 +1,4 @@
-taf-clipkit 2.16.3-r1
+taf-clipkit 2.17.0-r1
 
 Purpose:
   Trim an existing multiple sequence alignment with ClipKIT.
@@ -47,7 +47,7 @@ Key outputs:
 Immediate notes:
   Always include "clipkit" before the input path; a bare path selects a command.
   Work in a writable project directory and choose distinct output names.
-  Some upstream input errors return status 0; check diagnostics and output.
+  Input read errors exit 1; invalid options exit 2. Check diagnostics and output.
   For paths with spaces, preserve inner quotes through the wrapper:
     taf-clipkit clipkit '"input alignment.fa"' -o '"trimmed alignment.fa"'
   No runtime download, database or model is needed.

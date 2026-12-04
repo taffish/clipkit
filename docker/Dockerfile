@@ -3,13 +3,14 @@
 # If an input disappears or fails verification, review the official replacement and
 # rebuild a new candidate; do not silently discard hashes or rewrite old releases.
 ARG PYTHON_BASE=python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
-ARG CLIPKIT_VERSION=2.16.3
-ARG CLIPKIT_TAG=v2.16.3
-ARG CLIPKIT_COMMIT=a668f50a937589f95700a8d72565c9e18eeaaa85
-ARG CLIPKIT_WHEEL_URL=https://files.pythonhosted.org/packages/ff/fa/33f2af01ba177af6c2730a4105174f94dafc2082f691778b8ce8a2a2440f/clipkit-2.16.3-py3-none-any.whl
-ARG CLIPKIT_WHEEL_SHA256=489e2b28135185c2fc862eb9d162c683d95fac2755620ce708619505f47f842b
-ARG CLIPKIT_SDIST_URL=https://files.pythonhosted.org/packages/d4/41/4404ab2399f235d0228e7857528447980b23b8dd2a921e6e4b863171d2ca/clipkit-2.16.3.tar.gz
-ARG CLIPKIT_SDIST_SHA256=0ebeda3139d3a1351baef0d842dfc4b39576811e4308237a0a76627329c33f89
+ARG CLIPKIT_VERSION=2.17.0
+ARG CLIPKIT_TAG=v2.17.0
+ARG CLIPKIT_COMMIT=95aa0ec6526c8c0b6e2869d1b9faa440b4e6c352
+ARG CLIPKIT_WHEEL_URL=https://files.pythonhosted.org/packages/28/bc/c431a7c410aed344e6c74ad65f88a42168fcb25604f6de0a31302b93c979/clipkit-2.17.0-py3-none-any.whl
+ARG CLIPKIT_WHEEL_SHA256=6370148d7bc94c9c2954ca84cf472a299470e7c975d1a85c46bcf837d81878db
+ARG CLIPKIT_SDIST_URL=https://files.pythonhosted.org/packages/09/06/4ce5b68d99f3b6b2c154781312f0625562d9a16b0af44c975657745aef50/clipkit-2.17.0.tar.gz
+ARG CLIPKIT_SDIST_SHA256=8c60b175f34abb23673526973e27eefc477e71282272d3c816509c46956ff927
+# Upstream removed this fixture in 2.17. Keep its independently pinned MIT sample.
 ARG CLIPKIT_ECOMP_URL=https://raw.githubusercontent.com/JLSteenwyk/ClipKIT/a668f50a937589f95700a8d72565c9e18eeaaa85/test.ecomp
 ARG CLIPKIT_ECOMP_SHA256=f9f9b2a1084757586a797708a5198156347164516393462a04a5cd624d568065
 
@@ -36,7 +37,7 @@ ENV PATH=/opt/clipkit/venv/bin:${PATH}
 
 WORKDIR /tmp/build
 COPY docker/requirements.lock /tmp/build/requirements.lock
-COPY docker/apply-report-patch.py docker/report-regression.py docker/phylip-regression.py docker/fasta-comment-regression.py /tmp/build/
+COPY docker/apply-report-patch.py docker/report-regression.py docker/phylip-regression.py docker/fasta-comment-regression.py docker/input-exit-regression.py /tmp/build/
 
 RUN set -eux; \
     mkdir -p /tmp/wheels /opt/clipkit/share/doc/clipkit /opt/clipkit/share/licenses/clipkit; \
@@ -67,6 +68,7 @@ RUN set -eux; \
     install -m 0644 /tmp/build/report-regression.py /opt/clipkit/share/doc/clipkit/report-regression.py; \
     install -m 0644 /tmp/build/phylip-regression.py /opt/clipkit/share/doc/clipkit/phylip-regression.py; \
     install -m 0644 /tmp/build/fasta-comment-regression.py /opt/clipkit/share/doc/clipkit/fasta-comment-regression.py; \
+    install -m 0644 /tmp/build/input-exit-regression.py /opt/clipkit/share/doc/clipkit/input-exit-regression.py; \
     install -m 0644 requirements.lock /opt/clipkit/share/doc/clipkit/requirements.lock; \
     install -m 0644 clipkit-src/README.md /opt/clipkit/share/doc/clipkit/README.md; \
     install -m 0644 clipkit-src/PKG-INFO /opt/clipkit/share/doc/clipkit/PKG-INFO; \

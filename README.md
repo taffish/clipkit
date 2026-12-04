@@ -4,16 +4,16 @@
 alignments for phylogenetic and phylogenomic analysis.
 
 - Command: `taf-clipkit`; kind: `tool`
-- Candidate: `2.16.3-r1`
-- Image: `ghcr.io/taffish/clipkit:2.16.3-r1`
-- Upstream: [ClipKIT v2.16.3](https://github.com/JLSteenwyk/ClipKIT/releases/tag/v2.16.3)
-- Commit: `a668f50a937589f95700a8d72565c9e18eeaaa85`
+- Candidate: `2.17.0-r1`
+- Image: `ghcr.io/taffish/clipkit:2.17.0-r1`
+- Upstream: [ClipKIT v2.17.0](https://github.com/JLSteenwyk/ClipKIT/releases/tag/v2.17.0)
+- Commit: `95aa0ec6526c8c0b6e2869d1b9faa440b4e6c352`
 - Packaging license: Apache-2.0; ClipKIT license: MIT
 
 ## Installation
 
 After this exact version is published to the Hub, install it with
-`taf install clipkit 2.16.3-r1`. For an unpublished local checkout,
+`taf install clipkit 2.17.0-r1`. For an unpublished local checkout,
 maintainers can use `taf install --from .` from the app root instead.
 TAFFISH and a working Docker, Podman or Apptainer backend are prerequisites;
 the image supplies Python and the ClipKIT dependencies.
@@ -96,12 +96,13 @@ The optional thread count is an upstream request, not a promise of linear
 speedup. Failed runs can leave partial outputs: inspect errors and retry into
 a fresh output location rather than treating file existence as success.
 
-Upstream returns exit status 0 for some input validation failures, including
-missing files and unreadable alignment formats, while printing an error and
-producing no alignment. This package preserves that CLI behavior. Automation
-must check the diagnostic and validate the expected output, not rely on exit
-status alone. Use a fresh output path so an old file cannot masquerade as a
-successful result.
+Since 2.17.0, missing/unreadable inputs return exit status 1 and invalid usage
+returns 2, including identical input/output paths and incompatible options.
+The CLI propagates these upstream statuses without translation. Check the
+diagnostic and validate the expected output. Use a fresh output path so an
+old file cannot masquerade as a successful result; existing outputs and logs
+are not protected backups. An unreadable input with `-l` does not leave a new
+empty per-site log.
 
 ## HTML Reports and Hosted Service
 
@@ -127,7 +128,9 @@ No database, model, reference download or runtime network is required.
 Alignments, custom-site files and clade inputs are project inputs, not an
 installed catalog. No resource installer, automatic shared-library discovery
 or persistent cache is added. The small bundled upstream `test.ecomp`
-fixture is only for packaging verification.
+fixture is only for packaging verification. It remains pinned to official
+commit `a668f50a937589f95700a8d72565c9e18eeaaa85`; upstream removed that fixture
+from 2.17.0, so it is not presented as new-version data or a production database.
 
 The CLI reads supplied inputs and writes requested alignment/report/log files,
 not its installation tree. Temporary scratch needs writable `/tmp`.
@@ -169,7 +172,9 @@ tree merely to make a container test pass.
 2.16.1 consolidates CLI/API defaults, ECOMP validation/decoding and ends-only
 trimming. 2.16.2 fixes relaxed and sequential PHYLIP input, including automatic
 format detection. 2.16.3 accepts semicolon comment lines and blank lines before
-the first FASTA record; comments within alignment records are not supported. These are upstream implementation changes, not local algorithm
+the first FASTA record; comments within alignment records are not supported.
+2.17.0 fixes input/usage failure exit statuses and refreshes upstream documentation.
+These are upstream implementation changes, not local algorithm
 patches. This app retains Python 3.12, Biopython 1.87, NumPy 1.26.4 and
 zstandard 0.25.0. Record mode and options when comparing older results;
 upstream benchmark claims do not replace validation on your own data.
@@ -199,7 +204,7 @@ JSON serialization, `<`, `>` and `&` are encoded as JSON Unicode escapes before
 embedding the payload in HTML. This prevents sequence names such as `</script>`
 from ending the data element. Parsing the JSON restores the original names;
 the trimming algorithms, report data, statistics and output alignments are
-unchanged relative to the unpatched 2.16.3 reporter. Official 2.16.3 still
+unchanged relative to the unpatched 2.17.0 reporter. Official 2.17.0 still
 needs this correction; it is not an upstream release fix.
 
 The hash-guarded patch generator is `docker/apply-report-patch.py`. The image
@@ -220,8 +225,8 @@ No compiler is needed in the final image. Upstream README/metadata are under
 | Input | Fixed identity |
 | --- | --- |
 | Python 3.12.16 slim Bookworm multi-platform base | `sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64` |
-| `clipkit-2.16.3-py3-none-any.whl` | `489e2b28135185c2fc862eb9d162c683d95fac2755620ce708619505f47f842b` |
-| `clipkit-2.16.3.tar.gz` | `0ebeda3139d3a1351baef0d842dfc4b39576811e4308237a0a76627329c33f89` |
+| `clipkit-2.17.0-py3-none-any.whl` | `6370148d7bc94c9c2954ca84cf472a299470e7c975d1a85c46bcf837d81878db` |
+| `clipkit-2.17.0.tar.gz` | `8c60b175f34abb23673526973e27eefc477e71282272d3c816509c46956ff927` |
 | `test.ecomp`, fixed commit | `f9f9b2a1084757586a797708a5198156347164516393462a04a5cd624d568065` |
 
 Native dependency wheels are version/hash-locked in `docker/requirements.lock`.
@@ -248,16 +253,16 @@ HTML rendering and larger regression matrices run after building.
 
 ## Validation Status
 
-The 2.16.3-r1 candidate passed native amd64/arm64 builds, ARM64 Docker/Podman
-and native xjp amd64 Docker/Podman/Apptainer validation: 216 exact smoke checks
-and 150 real-wrapper command/content assertions. Coverage includes leading
-FASTA comments in files, streams and pipes, PHYLIP roundtrips, ECOMP,
-ordinary-user/read-only execution, shared inputs, failure recovery, repeat
-runs and literal report labels. Both final HTML reports were opened directly
-offline, with hover and both PNG exports confirmed. Results are bound to
-these final images, not an earlier candidate.
+The 2.17.0-r1 candidate passed native amd64/arm64 builds, ARM64 Docker/Podman
+and native xjp amd64 Docker/Podman/Apptainer validation: 225 exact smoke checks
+and 155 real-wrapper command/content assertions. Coverage includes the new
+input/usage exit codes, fresh failed-log cleanup, recovery/repeat, leading
+FASTA comments, PHYLIP, ECOMP, CLI/API results, ordinary-user/read-only
+execution, shared inputs and literal report labels. Both final HTML reports
+were opened directly offline, with hover and both PNG exports confirmed.
+Results are bound to these final images, not an earlier candidate.
 
-Uncompressed Docker image sizes are 224,718,712 bytes (amd64) and 234,610,885
+Uncompressed Docker image sizes are 224,721,988 bytes (amd64) and 234,614,161
 bytes (arm64); the amd64 SIF is 70,909,952 bytes. Build tools and installation
 caches are excluded; runtime dependencies, licenses and patch provenance are
 retained. These local results are not a publication or CI receipt.

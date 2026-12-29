@@ -1,22 +1,33 @@
 # ClipKIT
 
-`clipkit` packages ClipKIT for TAFFISH: trimming existing multiple sequence
-alignments for phylogenetic and phylogenomic analysis.
+ClipKIT trims multiple sequence alignments for phylogenetic and phylogenomic analysis.
 
-- Command: `taf-clipkit`; kind: `tool`
-- Candidate: `2.17.0-r1`
-- Image: `ghcr.io/taffish/clipkit:2.17.0-r1`
-- Upstream: [ClipKIT v2.17.0](https://github.com/JLSteenwyk/ClipKIT/releases/tag/v2.17.0)
-- Commit: `95aa0ec6526c8c0b6e2869d1b9faa440b4e6c352`
-- Packaging license: Apache-2.0; ClipKIT license: MIT
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `clipkit` · `2.17.0-r1` · [Upstream](https://jlsteenwyk.com/ClipKIT/) · [TAFFISH Hub](https://taffish.github.io/en/apps/clipkit/2.17.0-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-After this exact version is published to the Hub, install it with
-`taf install clipkit 2.17.0-r1`. For an unpublished local checkout,
-maintainers can use `taf install --from .` from the app root instead.
-TAFFISH and a working Docker, Podman or Apptainer backend are prerequisites;
-the image supplies Python and the ClipKIT dependencies.
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install clipkit 2.17.0-r1
+```
+
+## Quick Start
+
+Use an existing multiple sequence alignment in `alignment.fa` and a fresh `trimmed.fa` output path.
+
+```sh
+taf-clipkit-v2.17.0-r1 clipkit alignment.fa -m smart-gap -o trimmed.fa
+```
+
+Inspect `trimmed.fa` for the trimmed alignment and check the terminal for errors before using it.
 
 ## Usage
 
@@ -63,6 +74,32 @@ This app does not align sequences, infer trees, choose models, or run a
 downstream scientific workflow. The CLI and Python API expose the upstream
 trimming algorithms, modes and defaults.
 
+### HTML Reports and Hosted Service
+
+`--plot_trim_report report.html` generates the upstream standalone report.
+Open it in a host browser; it starts no service and opens no container port.
+It includes per-site tracks with hover values, an alignment preview, and
+separate PNG export buttons. JavaScript/styles are embedded; only the optional
+citation link needs a network connection.
+
+The preview shows at most 25 sequences and 240 columns; the per-site tracks
+describe the original alignment. Long tables scroll horizontally on narrow
+screens. PNG previews truncate names to 36 characters; original names remain
+in the alignment and report data. There is no upstream zoom, filtering,
+upload form or multi-page dashboard.
+
+Upstream also advertises a [hosted ClipKIT service](https://clipkit.genomelybio.com/).
+It is independent of the CLI and is not bundled or called here. Its service
+and data-handling terms are separate. This app does not upload alignments.
+
+### TAFFISH help
+
+```sh
+taf-clipkit-v2.17.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/clipkit/2.17.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
 ## Inputs and Outputs
 
 | Input | Use | Notes |
@@ -104,25 +141,38 @@ old file cannot masquerade as a successful result; existing outputs and logs
 are not protected backups. An unreadable input with `-l` does not leave a new
 empty per-site log.
 
-## HTML Reports and Hosted Service
+## Technical Details
 
-`--plot_trim_report report.html` generates the upstream standalone report.
-Open it in a host browser; it starts no service and opens no container port.
-It includes per-site tracks with hover values, an alignment preview, and
-separate PNG export buttons. JavaScript/styles are embedded; only the optional
-citation link needs a network connection.
+Release: [v2.17.0-r1](https://github.com/taffish/clipkit/tree/v2.17.0-r1) · [Package manifest](https://github.com/taffish/clipkit/blob/6e64fd1cbf8d9f2c85f827743669d43169437c6d/taffish.toml) · Image: `ghcr.io/taffish/clipkit:2.17.0-r1`
 
-The preview shows at most 25 sequences and 240 columns; the per-site tracks
-describe the original alignment. Long tables scroll horizontally on narrow
-screens. PNG previews truncate names to 36 characters; original names remain
-in the alignment and report data. There is no upstream zoom, filtering,
-upload form or multi-page dashboard.
+<details>
+<summary>Package overview</summary>
 
-Upstream also advertises a [hosted ClipKIT service](https://clipkit.genomelybio.com/).
-It is independent of the CLI and is not bundled or called here. Its service
-and data-handling terms are separate. This app does not upload alignments.
+`clipkit` packages ClipKIT for TAFFISH: trimming existing multiple sequence
+alignments for phylogenetic and phylogenomic analysis.
 
-## Resources and Runtime Writes
+- Command: `taf-clipkit`; kind: `tool`
+- Release: `2.17.0-r1`
+- Image: `ghcr.io/taffish/clipkit:2.17.0-r1`
+- Upstream: [ClipKIT v2.17.0](https://github.com/JLSteenwyk/ClipKIT/releases/tag/v2.17.0)
+- Commit: `95aa0ec6526c8c0b6e2869d1b9faa440b4e6c352`
+- Packaging license: Apache-2.0; ClipKIT license: MIT
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install this exact release from TAFFISH Hub with
+`taf install clipkit 2.17.0-r1`. For a local source checkout,
+maintainers can use `taf install --from .` from the app root instead.
+TAFFISH and a working Docker, Podman or Apptainer backend are prerequisites;
+the image supplies Python and the ClipKIT dependencies.
+
+</details>
+
+<details>
+<summary>Resources and Runtime Writes</summary>
 
 No database, model, reference download or runtime network is required.
 Alignments, custom-site files and clade inputs are project inputs, not an
@@ -166,7 +216,10 @@ writable project directory. Docker/Podman virtual machines must also be able
 to access the host path. Do not change ownership or relabel a shared project
 tree merely to make a container test pass.
 
-## Version and Compatibility
+</details>
+
+<details>
+<summary>Version and Compatibility</summary>
 
 2.16.0 optimizes residue counting, alignment copies and FASTA/ECOMP I/O.
 2.16.1 consolidates CLI/API defaults, ECOMP validation/decoding and ends-only
@@ -195,9 +248,12 @@ In codon mode, KPI/KPIC can remove a whole codon for one singleton site.
 Upstream discourages those modes for selection analyses. Biological
 suitability remains the user's decision.
 
-## Build and Provenance
+</details>
 
-### Report-only safety correction
+<details>
+<summary>Build and Provenance</summary>
+
+#### Report-only safety correction
 
 This package applies one disclosed change to `clipkit/plot_report.py`: after
 JSON serialization, `<`, `>` and `&` are encoded as JSON Unicode escapes before
@@ -214,7 +270,7 @@ before/after hashes (`report-patch.json`) and regression script under
 roundtrips and real CLI outputs against the original report writer; only the
 elapsed-time field is excluded from byte-independent statistics comparison.
 
-### Fixed inputs
+#### Fixed inputs
 
 Native targets are `linux/amd64` and `linux/arm64`. The official PyPI wheel
 provides ClipKIT; zstandard supplies optional `.ecomp` zstd decoding.
@@ -240,18 +296,10 @@ with native amd64/arm64 runners; this update does not modify it.
 Build-time tests use only version/help/import/linkage and a tiny alignment;
 HTML rendering and larger regression matrices run after building.
 
-## Troubleshooting
+</details>
 
-- Input treated as a command: include `clipkit` before the path.
-- Spaces fail: preserve inner quotes as in the usage example.
-- Permission denied: use your own writable output directory, not a read-only
-  shared input mount or the installation tree.
-- `.ecomp` fails: check the archive and matching legacy sidecar; never rename
-  unrelated metadata just to satisfy the parser.
-- Older results differ: record mode, gap definition, codon settings and
-  ambiguity policy; `literal` is not the current default.
-
-## Validation Status
+<details>
+<summary>Validation Status</summary>
 
 The 2.17.0-r1 candidate passed native amd64/arm64 builds, ARM64 Docker/Podman
 and native xjp amd64 Docker/Podman/Apptainer validation: 225 exact smoke checks
@@ -269,7 +317,24 @@ retained. These local results are not a publication or CI receipt.
 
 These are packaging tests, not scientific validation on production data.
 
+</details>
+
+## Troubleshooting
+
+- Input treated as a command: include `clipkit` before the path.
+- Spaces fail: preserve inner quotes as in the usage example.
+- Permission denied: use your own writable output directory, not a read-only
+  shared input mount or the installation tree.
+- `.ecomp` fails: check the archive and matching legacy sidecar; never rename
+  unrelated metadata just to satisfy the parser.
+- Older results differ: record mode, gap definition, codon settings and
+  ambiguity policy; `literal` is not the current default.
+
 ## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
 
 TAFFISH packaging is Apache-2.0; ClipKIT retains MIT. NumPy, Biopython,
 zstandard, Python and system libraries retain their own notices in installed
@@ -280,3 +345,7 @@ software for accurate phylogenomic inference*, PLOS Biology (2020),
 [doi:10.1371/journal.pbio.3001007](https://doi.org/10.1371/journal.pbio.3001007).
 See [upstream documentation](https://jlsteenwyk.com/ClipKIT/) for methods and
 the complete option reference.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.

@@ -8,6 +8,10 @@ ClipKIT trims multiple sequence alignments for phylogenetic and phylogenomic ana
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+ClipKIT 2.17.0 provides `clipkit` for trimming multiple sequence alignments and generating a self-contained HTML report. It runs offline with your alignment file. The web service is separate. Choose new filenames to avoid overwriting results.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.

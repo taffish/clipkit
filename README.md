@@ -2,9 +2,14 @@
 
 ClipKIT trims multiple sequence alignments for phylogenetic and phylogenomic analysis.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+ClipKIT is developed by the [ClipKIT project](https://jlsteenwyk.com/ClipKIT/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `clipkit` · `2.17.0-r1` · [Upstream](https://jlsteenwyk.com/ClipKIT/) · [TAFFISH Hub](https://taffish.github.io/en/apps/clipkit/2.17.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `clipkit` · `2.17.0-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/clipkit/2.17.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/clipkit) and [GHCR](https://github.com/taffish/clipkit/pkgs/container/clipkit).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
